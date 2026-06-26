@@ -105,9 +105,9 @@ async def taskflow_add_task(params: AddTaskInput, ctx: Context) -> str:
         )
         return _format_task_result(result, "created")
     except APIError as e:
-        return _format_error(e)
-    except Exception as e:
-        return json.dumps({"error": True, "message": str(e)})
+        raise
+    except Exception:
+        raise
 
 
 @mcp.tool(
@@ -170,9 +170,9 @@ async def taskflow_list_tasks(params: ListTasksInput, ctx: Context) -> str:
         ]
         return json.dumps(result, indent=2)
     except APIError as e:
-        return _format_error(e)
-    except Exception as e:
-        return json.dumps({"error": True, "message": str(e)})
+        raise
+    except Exception:
+        raise
 
 
 @mcp.tool(
@@ -247,9 +247,9 @@ async def taskflow_update_task(params: UpdateTaskInput, ctx: Context) -> str:
         )
         return _format_task_result(result, "updated")
     except APIError as e:
-        return _format_error(e, params.task_id)
-    except Exception as e:
-        return json.dumps({"error": True, "message": str(e), "task_id": params.task_id})
+        raise
+    except Exception:
+        raise
 
 
 @mcp.tool(
@@ -292,9 +292,9 @@ async def taskflow_delete_task(params: TaskIdInput, ctx: Context) -> str:
             indent=2,
         )
     except APIError as e:
-        return _format_error(e, params.task_id)
-    except Exception as e:
-        return json.dumps({"error": True, "message": str(e), "task_id": params.task_id})
+        raise
+    except Exception:
+        raise
 
 
 # =============================================================================
@@ -338,9 +338,9 @@ async def taskflow_start_task(params: TaskIdInput, ctx: Context) -> str:
         )
         return _format_task_result(result, "in_progress")
     except APIError as e:
-        return _format_error(e, params.task_id)
-    except Exception as e:
-        return json.dumps({"error": True, "message": str(e), "task_id": params.task_id})
+        raise
+    except Exception:
+        raise
 
 
 @mcp.tool(
@@ -379,9 +379,9 @@ async def taskflow_complete_task(params: TaskIdInput, ctx: Context) -> str:
         )
         return _format_task_result(result, "completed")
     except APIError as e:
-        return _format_error(e, params.task_id)
-    except Exception as e:
-        return json.dumps({"error": True, "message": str(e), "task_id": params.task_id})
+        raise
+    except Exception:
+        raise
 
 
 @mcp.tool(
@@ -420,9 +420,9 @@ async def taskflow_request_review(params: TaskIdInput, ctx: Context) -> str:
         )
         return _format_task_result(result, "review")
     except APIError as e:
-        return _format_error(e, params.task_id)
-    except Exception as e:
-        return json.dumps({"error": True, "message": str(e), "task_id": params.task_id})
+        raise
+    except Exception:
+        raise
 
 
 @mcp.tool(
@@ -463,9 +463,9 @@ async def taskflow_update_progress(params: ProgressInput, ctx: Context) -> str:
         )
         return _format_task_result(result, result.get("status", "in_progress"))
     except APIError as e:
-        return _format_error(e, params.task_id)
-    except Exception as e:
-        return json.dumps({"error": True, "message": str(e), "task_id": params.task_id})
+        raise
+    except Exception:
+        raise
 
 
 @mcp.tool(
@@ -502,6 +502,6 @@ async def taskflow_assign_task(params: AssignInput, ctx: Context) -> str:
         )
         return _format_task_result(result, "assigned")
     except APIError as e:
-        return _format_error(e, params.task_id)
-    except Exception as e:
-        return json.dumps({"error": True, "message": str(e), "task_id": params.task_id})
+        raise
+    except Exception:
+        raise
